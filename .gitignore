@@ -9,6 +9,7 @@ out
 .env
 .env.*
 !.env.example
+apps/api/src/profiles/EMAIL_PROVIDER=smtp.yaml
 coverage
 .DS_Store
 *.tsbuildinfo

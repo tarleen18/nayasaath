@@ -19,6 +19,7 @@ This checklist is intentionally strict because the platform handles highly sensi
 
 ## Safety and trust
 - [ ] Block/report endpoints enforced at API and WebSocket layers.
+- [ ] Staff report triage coverage, escalation ownership, response SLAs and grievance contact are staffed and tested.
 - [ ] Abuse controls: rate limits, device risk, duplicate accounts, scam/payment solicitation detection.
 - [ ] Grievance officer workflow, published contact route and response SLAs reviewed by counsel.
 - [ ] Staff access logs and alerts for unusual document access.
@@ -48,6 +49,10 @@ No real member profile data, publishing, discovery, or member-to-member contact 
 ### Limited early-access accounts and private profile drafts
 
 The Render Blueprint is configured with `AUTH_ONLY_MODE=true`, `PRIVATE_PROFILE_MODE=true`, and `PUBLIC_SITE_ONLY=false`. Public account creation, email verification, and authenticated owner-only profile/preferences writes are available. Users must use synthetic personal/family profile details; actual profile data is not ready for collection. Real account email and password credentials are stored to operate accounts. Publishing, discovery, messaging, verification submissions, uploads, safety, and admin endpoints remain unavailable. No waitlist data is collected. This limited early access is not a public matchmaking launch. Do not remove the auth-only/private-profile gates until the applicable launch checklist items are complete.
+
+### Safety report triage source milestone (not production-enabled)
+
+The full-API source now includes a role-protected staff queue for safety reports, a constrained report-status workflow, and audit events with staff review notes. This route is not mounted in the current auth-only production mode. Report intake has no complete staffed escalation process, response SLA, or grievance operation; this code change does not satisfy those launch gates.
 
 
 ## Authentication and verification milestone update

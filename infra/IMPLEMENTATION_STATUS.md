@@ -26,3 +26,12 @@
 ## Launch rule
 
 Use synthetic test data only. Do not onboard real members or upload real identity/marital-status documents until the legal, privacy, security, provider, operations and independent testing gates are signed off. The API bootstrap intentionally blocks `NODE_ENV=production` while the known critical integrations remain absent.
+
+## 2 December 2026 — safety-report triage source
+
+- Added staff-only safety-report queue and status-transition API routes, restricted to super-admin, support and moderator roles.
+- Status changes are concurrency-checked and audited; closing or dismissing a report requires a staff note.
+- Added role-aware safety-report review UI to the staff page.
+- Added database-backed rate limits to admin login and safety-report submission; broader product abuse throttling remains outstanding.
+- API and web typechecks and production builds pass.
+- The production service remains in auth-only/private-profile mode; these routes are not exposed in production. Legal/privacy sign-off, identity/photo providers and scanning, staffed safety operations, credential rotation, infrastructure validation and independent security testing remain blockers.

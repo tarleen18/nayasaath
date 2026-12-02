@@ -11,6 +11,8 @@ const limits: Record<string, number> = {
   'email/resend': 3,
   'password/forgot': 3,
   'password/reset': 10,
+  'POST:admin/auth/login': 5,
+  'POST:safety/reports': 5,
 };
 
 @Injectable()
@@ -21,7 +23,10 @@ export class AuthRateLimitGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<Request>();
-    const route = request.path.replace(/^\/api\/v1\/auth\//, '').replace(/\/$/, '');
+    const path = request.path.replace(/^\/api\/v1\//, '').replace(/\/$/, '');
+    const route = path.startsWith('auth/')
+      ? path.slice('auth/'.length)
+      : `${request.method.toUpperCase()}:${path}`;
     const limit = limits[route];
     if (!limit) return true;
 
